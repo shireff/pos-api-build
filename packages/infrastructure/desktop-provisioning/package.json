@@ -1,0 +1,33 @@
+{
+  "name": "@packages/infrastructure-desktop-provisioning",
+  "version": "1.0.0",
+  "type": "module",
+  "private": true,
+  "description": "Install-time provisioning of the local MongoDB instance, database and schema for the Smart Retail OS desktop app.",
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "provision": "node ../../../scripts/desktop/ts-run.mjs packages/infrastructure/desktop-provisioning/src/cli/provision.ts",
+    "verify:offline": "node ../../../scripts/desktop/ts-run.mjs packages/infrastructure/desktop-provisioning/src/cli/verify-offline.ts",
+    "install:license": "node ../../../scripts/desktop/ts-run.mjs packages/infrastructure/desktop-provisioning/src/cli/install-license.ts",
+    "schema:manifest": "node ../../../scripts/desktop/generate-schema-manifest.mjs"
+  },
+  "dependencies": {
+    "@packages/application-sales": "*",
+    "@packages/application-sync": "*",
+    "@packages/domain-billing": "*",
+    "@packages/domain-printing": "*",
+    "@packages/domain-inventory": "*",
+    "@packages/domain-sales": "*",
+    "@packages/domain-sync": "*",
+    "@packages/infrastructure-hardware": "*",
+    "@packages/infrastructure-mongodb": "*",
+    "@packages/shared-kernel": "*",
+    "mongodb": "6.5.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.12.12",
+    "typescript": "^5.4.5"
+  }
+}

@@ -1,0 +1,1 @@
+"use strict";(()=>{var a={};a.id=8564,a.ids=[8564],a.modules={67821:(a,b,c)=>{async function d(){let{registerNode:a}=await c.e(1630).then(c.bind(c,81630));await a()}function e(){return globalThis.__srosSchemaReadiness??null}c.r(b),c.d(b,{getBootSchemaReadiness:()=>e,register:()=>d})}};var b=require("./webpack-runtime.js");b.C(a);var c=b(b.s=67821);module.exports=c})();

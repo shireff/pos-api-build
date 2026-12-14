@@ -1,0 +1,24 @@
+{
+  "type": "module",
+  "name": "@packages/application-ai-insights",
+  "version": "1.0.0",
+  "private": true,
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "scripts": {
+    "build": "tsc",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@packages/application-ai": "*",
+    "@packages/application-crm": "*",
+    "@packages/application-inventory": "*",
+    "@packages/application-sales": "*",
+    "@packages/application-sync": "*",
+    "@packages/domain-ai-insights": "*",
+    "@packages/shared-kernel": "*"
+  },
+  "devDependencies": {
+    "typescript": "^5.4.5"
+  }
+}

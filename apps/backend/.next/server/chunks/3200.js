@@ -1,0 +1,1 @@
+"use strict";exports.id=3200,exports.ids=[819,3200],exports.modules={20819:(a,b,c)=>{c.d(b,{MC:()=>i,gg:()=>g,xl:()=>h});var d=c(84297);let e=globalThis,f=e.__srosSessionStore??(e.__srosSessionStore=new d.AsyncLocalStorage);function g(){return f.getStore()??null}function h(){let a=g();return a?{session:a}:{}}function i(a,b){return f.run(a,b)}}};

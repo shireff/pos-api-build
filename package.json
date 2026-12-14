@@ -1,0 +1,96 @@
+{
+  "name": "smart-retail-os",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Smart Retail OS Monorepo",
+  "workspaces": [
+    "apps/*",
+    "packages/*",
+    "packages/domain/*",
+    "packages/application/*",
+    "packages/infrastructure/*"
+  ],
+  "scripts": {
+    "dev": "npm run --workspaces dev --if-present",
+    "dev:backend": "npm run dev --workspace @apps/backend",
+    "dev:desktop": "npm run dev --workspace @apps/desktop",
+    "dev:android": "npm run dev --workspace @apps/android",
+    "dev:ui": "node scripts/dev-ui.mjs",
+    "build": "npm run build:backend && npm run build:desktop && npm run build:android",
+    "build:backend": "npm run build --workspace @apps/backend",
+    "build:desktop": "npm run build --workspace @apps/desktop",
+    "build:android": "npm run build --workspace @apps/android",
+    "pretest": "node scripts/check-workspace-resolution.mjs",
+    "test": "vitest run",
+    "test:route-mongo": "vitest run --config vitest.route-mongo.config.ts",
+    "test:proofs": "vitest run --config vitest.proofs.config.ts",
+    "test:watch": "vitest",
+    "pretypecheck": "node scripts/check-workspace-resolution.mjs",
+    "typecheck": "npm run --workspaces typecheck --if-present",
+    "lint": "eslint \"{apps,packages}/**/*.{ts,tsx}\"",
+    "check": "npm run typecheck && npm run lint",
+    "typecheck:backend": "npm run typecheck --workspace @apps/backend",
+    "typecheck:desktop": "npm run typecheck --workspace @apps/desktop",
+    "typecheck:android": "npm run typecheck --workspace @apps/android",
+    "mongo:migrate": "dotenv -e .env -- tsx packages/infrastructure/mongodb/src/cli/run-migrations.ts up",
+    "reports:rebuild": "dotenv -e .env -- tsx packages/application/reports/src/cli/rebuild-valuation.ts",
+    "qa:valuation": "dotenv -e .env -- tsx scripts/qa/inventory-valuation-e2e.ts",
+    "mongo:seed": "dotenv -e .env -- tsx packages/infrastructure/mongodb/src/cli/run-seeds.ts",
+    "db:refresh": "npm run mongo:migrate && npm run mongo:seed",
+    "refresh": "npm run db:refresh",
+    "migrate": "npm run mongo:migrate",
+    "seed": "npm run mongo:seed",
+    "prepare": "husky || true",
+    "desktop:provision": "npm run provision --workspace @packages/infrastructure-desktop-provisioning",
+    "desktop:verify-offline": "npm run verify:offline --workspace @packages/infrastructure-desktop-provisioning",
+    "schema:manifest": "node scripts/desktop/generate-schema-manifest.mjs",
+    "dev:admin": "npm run dev --workspace @apps/platform-admin",
+    "build:admin": "npm run build --workspace @apps/platform-admin",
+    "gate": "bash scripts/gate.sh"
+  },
+  "devDependencies": {
+    "@next/eslint-plugin-next": "^16.2.10",
+    "@next/swc-wasm-nodejs": "^15.5.29",
+    "@types/jsonwebtoken": "^9.0.10",
+    "@types/node": "^26.1.1",
+    "@typescript-eslint/eslint-plugin": "^8.63.0",
+    "@typescript-eslint/parser": "^8.63.0",
+    "dotenv-cli": "^11.0.0",
+    "eslint": "^8.57.0",
+    "eslint-plugin-import": "^2.29.1",
+    "eslint-plugin-react": "^7.34.1",
+    "eslint-plugin-react-hooks": "^4.6.2",
+    "husky": "^9.0.11",
+    "i": "^0.3.7",
+    "jsdom": "^31.3.0",
+    "lint-staged": "^15.2.5",
+    "npm": "^11.18.0",
+    "prettier": "^3.2.5",
+    "ts-node": "^10.9.2",
+    "tsconfig-paths": "^3.15.0",
+    "tsx": "4.23.15",
+    "typescript": "^5.4.5",
+    "vitest": "^1.6.0"
+  },
+  "lint-staged": {
+    "*.{ts,tsx}": [
+      "eslint --fix --max-warnings=0",
+      "prettier --write"
+    ],
+    "*.{json,md,css}": [
+      "prettier --write"
+    ]
+  },
+  "dependencies": {
+    "@reduxjs/toolkit": "^2.12.0",
+    "axios": "^1.18.1",
+    "dotenv": "^17.4.2",
+    "jsonwebtoken": "^9.0.3",
+    "mongodb-client-encryption": "^6.5.0",
+    "react-redux": "^8.1.3",
+    "zod": "^4.4.3"
+  },
+  "allowScripts": {
+    "mongodb-client-encryption@6.5.0": true
+  }
+}

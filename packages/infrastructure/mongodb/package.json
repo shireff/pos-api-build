@@ -1,0 +1,35 @@
+{
+  "name": "@packages/infrastructure-mongodb",
+  "version": "1.0.0",
+  "type": "module",
+  "private": true,
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "scripts": {
+    "build": "tsc",
+    "typecheck": "tsc --noEmit",
+    "migrate": "tsx src/cli/run-migrations.ts up",
+    "seed": "tsx src/cli/run-seeds.ts",
+    "refresh": "npm run migrate && npm run seed"
+  },
+  "dependencies": {
+    "@packages/application-ai-insights": "*",
+    "@packages/application-catalog": "*",
+    "@packages/application-crm": "*",
+    "@packages/application-sales": "*",
+    "@packages/application-sync": "*",
+    "@packages/domain-ai-insights": "*",
+    "@packages/domain-crm": "*",
+    "@packages/domain-inventory": "*",
+    "@packages/domain-purchasing": "*",
+    "@packages/domain-sales": "*",
+    "@packages/shared-kernel": "*",
+    "mongodb": "6.5.0",
+    "mongodb-client-encryption": "^6.5.0",
+    "mongoose": "8.3.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.4.5",
+    "@types/node": "^20.12.12"
+  }
+}

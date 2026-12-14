@@ -1,0 +1,11 @@
+{
+  "type": "module",
+  "name": "@packages/application-accounting",
+  "version": "1.0.0",
+  "private": true,
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "scripts": { "build": "tsc", "typecheck": "tsc --noEmit" },
+  "dependencies": { "@packages/domain-accounting": "*", "@packages/shared-kernel": "*" },
+  "devDependencies": { "typescript": "^5.4.5" }
+}
